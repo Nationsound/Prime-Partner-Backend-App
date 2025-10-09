@@ -2,6 +2,11 @@ const mongoose = require("mongoose");
 
 const reservationSchema = new mongoose.Schema(
   {
+    partnerId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Partner",
+      required: true, // ensures every reservation belongs to a partner
+    },
     date: { type: String, required: true },
     time: { type: String, required: true },
     size: { type: Number, required: true },

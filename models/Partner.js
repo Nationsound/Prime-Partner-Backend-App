@@ -21,7 +21,7 @@ const partnerSchema = new mongoose.Schema(
 );
 
 //Virtual field (not stored in DB)
-partnerSchema.virtual("confirmPassword")
+partnerSchema.virtual("confirmPassword") 
   .set(function (value) {
     this._confirmPassword = value;
   })

@@ -5,6 +5,7 @@ const router = express.Router();
 
 router.post("/profile", profileControllers.createProfile);
 router.get("/profile", profileControllers.getProfiles);
+router.get("/profile/:partnerId", profileControllers.getRestaurantsByPartner);
 router.get("/profile/:id", profileControllers.getProfileById);
 router.put("/profile/:id", profileControllers.updateProfile);
 router.delete("/profile/:id", profileControllers.deleteProfile);

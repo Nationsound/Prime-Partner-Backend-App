@@ -14,6 +14,13 @@ const createProfile = async (req, res) => {
       description,
     } = req.body;
 
+    // Get partnerId either from middleware or body
+    const partnerId = req.partner?._id || req.body.partnerId;
+
+    if (!partnerId) {
+      return res.status(400).json({ error: "Partner ID is required" });
+    }
+
     let photoUrl = "";
     let secondaryPhotoUrl = "";
 
@@ -43,6 +50,7 @@ const createProfile = async (req, res) => {
       description,
       restaurantPhoto: photoUrl,
       secondaryPhoto: secondaryPhotoUrl,
+      partnerId, // attach the partner here 👈
     });
 
     await newRestaurant.save();
@@ -53,10 +61,14 @@ const createProfile = async (req, res) => {
   }
 };
 
-// Get All Profiles
+// Get All Profiles (optionally filter by partner)
 const getProfiles = async (req, res) => {
   try {
-    const restaurants = await Restaurant.find();
+    const { partnerId } = req.query;
+
+    const query = partnerId ? { partnerId } : {};
+    const restaurants = await Restaurant.find(query).populate("partnerId", "email");
+
     res.json(restaurants);
   } catch (err) {
     res.status(500).json({ error: "Failed to fetch profiles" });
@@ -66,7 +78,7 @@ const getProfiles = async (req, res) => {
 // Get Single Profile
 const getProfileById = async (req, res) => {
   try {
-    const restaurant = await Restaurant.findById(req.params.id);
+    const restaurant = await Restaurant.findById(req.params.id).populate("partnerId", "email");
     if (!restaurant) {
       return res.status(404).json({ error: "Profile not found" });
     }
@@ -126,10 +138,23 @@ const deleteProfile = async (req, res) => {
   }
 };
 
+// 👇 New controller: Get all restaurants for a specific partner
+const getRestaurantsByPartner = async (req, res) => {
+  try {
+    const { partnerId } = req.params;
+    const restaurants = await Restaurant.find({ partnerId }).populate("partnerId", "email");
+
+    res.json(restaurants);
+  } catch (err) {
+    res.status(500).json({ error: "Failed to fetch partner restaurants" });
+  }
+};
+
 module.exports = {
   createProfile,
   getProfiles,
   getProfileById,
   updateProfile,
   deleteProfile,
+  getRestaurantsByPartner,
 };

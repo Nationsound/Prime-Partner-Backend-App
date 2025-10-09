@@ -4,6 +4,7 @@ const router = express.Router();
 
 // fetch all dashboard data (bookings + cards)
 router.get("/", dashboardControllers.getDashboardData);
+router.get("/bookings/:partnerId", dashboardControllers.getBookingsByPartner);
 
 // create a new booking
 router.post("/bookings", dashboardControllers.createBooking);

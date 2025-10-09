@@ -9,4 +9,4 @@ const dashboardSummarySchema = new mongoose.Schema({
   viewsThisWeek: { type: Number, default: 0 },
 }, { timestamps: true });
 
-module.exports = mongoose.model("DashboardSummary", dashboardSummarySchema);
+module.exports = mongoose.model("DashboardSummary", dashboardSummarySchema); 
