@@ -6,6 +6,8 @@ dotenv.config();
 
 const cors = require("cors");
 const connectDb = require('./config/db');
+
+//Routes
 const authRoutes = require('./routes/authRoutes')
 const reservationRoutes = require('./routes/reservationRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
@@ -18,6 +20,9 @@ const payoutDetailsRoutes = require("./routes/payoutDetailsRoutes");
 const securityRoutes = require("./routes/securityRoutes");
 const communicationRoutes = require("./routes/communicationRoutes");
 const dashboardSummaryRoutes = require('./routes/dashboardSummaryRoutes');
+
+//User Booking Route
+const userBookingRoutes = require('./routes/userBookingRoutes');
 
 
 
@@ -36,6 +41,7 @@ app.use(express.json());
 //connectedDb
 connectDb();
 
+//Routes
 app.use('/prime-table-partner/auth', authRoutes);
 app.use('/prime-table-partner/reservations', reservationRoutes);
 app.use('/prime-table-partner/dashboard', dashboardRoutes);
@@ -48,6 +54,9 @@ app.use("/prime-table-partner/payout", payoutDetailsRoutes);
 app.use("/prime-table-partner/security", securityRoutes);
 app.use("/prime-table-partner/settings", communicationRoutes);
 app.use('/prime-table-partner', dashboardSummaryRoutes);
+
+//User Booking Routes
+app.use('/prime-table-user/bookings', userBookingRoutes); 
 
 app.get("/", (req, res) => {
   res.send("Prime Table Backend is running ");

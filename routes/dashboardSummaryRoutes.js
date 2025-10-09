@@ -6,6 +6,6 @@ const dashboardSummaryControllers = require("../controllers/dashboardSummaryCont
 router.get("/dashboard-summary", dashboardSummaryControllers.getDashboardSummary);
 
 // Optional: update dashboard summary
-router.put("/dashboard-summary", dashboardSummaryControllers.updateDashboardSummary);
+router.put("/dashboard-summary", dashboardSummaryControllers.updateDashboardSummary); 
 
 module.exports = router;

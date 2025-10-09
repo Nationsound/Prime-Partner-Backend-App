@@ -5,7 +5,7 @@ const cloudinary = require("../config/cloudinary");
 const createProfile = async (req, res) => {
   try {
     const {
-      restaurantName,
+      restaurantName, 
       address,
       openAt,
       closeAt,

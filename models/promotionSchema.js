@@ -2,6 +2,11 @@ const mongoose = require("mongoose");
 
 const promotionSchema = new mongoose.Schema(
   {
+    partnerId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Partner", // Optional: reference the Partner model if you have one
+      required: true,
+    },
     title: {
       type: String,
       required: true,
@@ -12,7 +17,7 @@ const promotionSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-    startDate: {
+    startDate: { 
       type: Date,
       required: true,
     },

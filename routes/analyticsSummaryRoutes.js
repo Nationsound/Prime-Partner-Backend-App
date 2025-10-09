@@ -3,7 +3,7 @@ const router = express.Router();
 const analyticsSummaryControllers = require("../controllers/analyticsSummaryControllers");
 
 // Add new summary metrics
-router.post("/", analyticsSummaryControllers.createAnalyticsSummary);
+router.post("/", analyticsSummaryControllers.createOrUpdateAnalyticsSummary);
 
 // Get latest summary metrics
 router.get("/", analyticsSummaryControllers.getLatestSummary);

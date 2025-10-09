@@ -1,6 +1,11 @@
 const mongoose = require("mongoose");
 
 const AnalyticsSummarySchema = new mongoose.Schema({
+  partnerId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Partner",  // 👈 or whatever your partner model name is
+    required: true,
+  },
   totalBookings: {
     type: Number,
     default: 0,

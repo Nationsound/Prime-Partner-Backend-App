@@ -2,13 +2,14 @@ const Promotion = require("../models/promotionSchema");
 
 const createPromotion = async (req, res) => {
   try {
-    const { title, description, startDate, endDate } = req.body;
+    const { partnerId, title, description, startDate, endDate } = req.body;
 
-    if (!title || !description || !startDate || !endDate) {
-      return res.status(400).json({ message: "All fields are required." });
+    if (!partnerId || !title || !description || !startDate || !endDate) {
+      return res.status(400).json({ message: "All fields are required, including partnerId." });
     }
 
     const promotion = new Promotion({
+      partnerId,
       title,
       description,
       startDate,
@@ -19,22 +20,28 @@ const createPromotion = async (req, res) => {
     res.status(201).json({ message: "Promotion created successfully", promotion });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: "Server error creating promotion" });
+    res.status(500).json({ message: "Server error creating promotion", error: err.message });
   }
 };
 
-const getPromotions = async (req, res) => {
+// Fetch promotions for a specific partner
+const getPromotionsByPartner = async (req, res) => {
   try {
-    const promotions = await Promotion.find().sort({ createdAt: -1 });
+    const { partnerId } = req.query;
+
+    if (!partnerId) {
+      return res.status(400).json({ message: "Partner ID is required" });
+    }
+
+    const promotions = await Promotion.find({ partnerId }).sort({ createdAt: -1 });
     res.status(200).json(promotions);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: "Server error fetching promotions" });
+    res.status(500).json({ message: "Server error fetching promotions", error: err.message });
   }
 };
 
 module.exports = {
   createPromotion,
-  getPromotions,
+  getPromotionsByPartner,
 };
-

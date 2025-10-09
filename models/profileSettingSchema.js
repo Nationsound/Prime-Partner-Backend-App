@@ -2,6 +2,11 @@ const mongoose = require("mongoose");
 
 const profileSettingSchema = new mongoose.Schema(
   {
+    partnerId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Partner",
+      required: true,
+    },
     restaurantName: { type: String, required: true },
     email: { type: String, required: true, unique: true },
     phone: { type: String, required: true },

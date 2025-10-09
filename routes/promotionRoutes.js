@@ -6,6 +6,6 @@ const promotionControllers = require("../controllers/promotionControllers");
 router.post("/", promotionControllers.createPromotion);
 
 // Get all promotions
-router.get("/", promotionControllers.getPromotions);
+router.get("/:partnerId", promotionControllers.getPromotionsByPartner);
 
 module.exports = router;
